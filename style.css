@@ -12,6 +12,8 @@ html , body{
 :root{
   /* background Color  */
   --bg-primary-color: #141414;
+  --bg-fill-color:#dfdd;
+  --bg-food-color:#ff0000dd;
 
   /* Text Colors  */
   --text-primary-color:#f0f0f0;
@@ -43,6 +45,18 @@ html{
   background-color:var(--bg-primary-color);
   color: var(--text-primary-color);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.btn{
+  padding: var(--space-s) var(--space-md);
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover{
+  transform: scale(1.1);
 }
 
 
@@ -83,7 +97,44 @@ section .infos{
 
 
 .block{
-  width: 30px;
-  height: 30px;
   border: 1px solid var(--border-primary-color);
+  border-radius: 50%;
+}
+
+
+.fill{
+background-color: var(--bg-fill-color);
+}
+
+
+.food{
+  background-color: var(--bg-food-color);
+}
+
+
+
+.modal{
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.521);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modal .start-game,.modal .game-over{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+
+.modal .game-over{
+  display: none;
 }
